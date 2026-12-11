@@ -11,30 +11,40 @@
     --vert:#2e7d4f; --rouge:#b03030;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--fond) ;color:var(--violet);
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#241731;min-height:100vh;
+    background-color:var(--fond);
     background-image:
-      repeating-linear-gradient(45deg, rgba(46,19,56,.035) 0 2px, transparent 2px 26px),
-      repeating-linear-gradient(-45deg, rgba(46,19,56,.035) 0 2px, transparent 2px 26px);
-    min-height:100vh}
-  header{background:var(--violet);color:#fff;padding:26px 16px 30px;text-align:center;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
-    background:repeating-linear-gradient(-45deg, var(--or) 0 14px, var(--violet-2) 14px 28px)}
-  .monogramme{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;
-    border:2px solid var(--or);color:var(--or);font-size:1.35rem;font-weight:700;letter-spacing:2px;margin-bottom:10px;
-    font-family:Georgia,serif}
-  header h1{font-size:2rem;letter-spacing:1px}
-  header h1 span{color:var(--or);font-style:italic}
-  header p{color:#d9cfeb;margin-top:6px;font-size:.95rem}
-  nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px;background:var(--violet-2);position:sticky;top:0;z-index:10}
-  nav button{background:transparent;color:#e8dff2;border:1.5px solid #6b4a85;border-radius:999px;padding:8px 18px;
-    font-size:.9rem;font-family:inherit;font-weight:700;cursor:pointer;transition:.15s}
-  nav button:hover{border-color:var(--or);color:var(--or)}
-  nav button.actif{background:var(--or);color:var(--violet);border-color:var(--or)}
-  main{max-width:980px;margin:0 auto;padding:20px 14px 60px}
+      repeating-linear-gradient(45deg,rgba(46,19,56,.035) 0 2px,transparent 2px 16px),
+      repeating-linear-gradient(-45deg,rgba(46,19,56,.035) 0 2px,transparent 2px 16px);
+  }
+  header{
+    background:linear-gradient(135deg,var(--violet),var(--violet-2));
+    color:#fff;padding:24px 20px 16px;text-align:center;
+  }
+  header::after{
+    content:"";display:block;height:10px;margin-top:16px;border-radius:999px;
+    background:repeating-linear-gradient(115deg,var(--or) 0 30px,var(--violet-2) 30px 60px);
+  }
+  .monogramme{
+    width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:var(--or);color:var(--violet);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;letter-spacing:1px;
+    box-shadow:0 0 0 4px rgba(255,215,0,.25);
+  }
+  header h1{font-size:1.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+  header h1 span{color:var(--or)}
+  header p{color:#cfc3dd;font-size:.85rem;margin-top:4px;text-transform:uppercase;letter-spacing:1.5px}
+  nav{display:flex;justify-content:center;gap:10px;background:var(--violet);padding:8px 10px 16px;flex-wrap:wrap}
+  nav button{
+    background:var(--violet-2);color:#e8dff2;border:none;padding:9px 20px;font-size:.9rem;
+    cursor:pointer;border-radius:999px;font-weight:700;transition:.15s;
+  }
+  nav button:hover{background:#573a6e;color:#fff}
+  nav button.actif{background:var(--or);color:var(--violet)}
+  main{max-width:1050px;margin:0 auto;padding:22px}
   section{display:none}
   section.visible{display:block}
   .carte{background:var(--blanc);border:1.5px solid #e0d8e8;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 2px 10px rgba(46,19,56,.06)}
+    box-shadow:0 2px 12px rgba(46,19,56,.10)}
   .carte h2{font-size:1.15rem;margin-bottom:10px;color:var(--violet)}
   .carte p{font-size:.92rem;line-height:1.5;color:#4a3a5c}
   .grille-joueurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
@@ -60,7 +70,7 @@
   .statut.wo{background:#fdeaea;color:var(--rouge)}
   .score-input{width:52px;padding:6px 4px;text-align:center;border:1.5px solid #ddd7e8;border-radius:6px;font-family:inherit;font-size:.9rem}
   .score-input:focus{outline:none;border-color:var(--violet-2)}
-  .separateur-sets{color:#a9a9c0;margin:0 4px}
+  .separateur-sets{color:var(--gris,#a9a9c0);margin:0 4px}
   .wo-label{display:flex;align-items:center;gap:5px;font-size:.82rem;color:#4a3a5c;white-space:nowrap}
   input[type=checkbox]{accent-color:var(--violet);width:16px;height:16px}
   .date-input{padding:6px 8px;border:1.5px solid #ddd7e8;border-radius:6px;font-family:inherit;font-size:.85rem}
@@ -73,13 +83,9 @@
   .resa-form input,.resa-form select{font-size:.88rem;padding:7px 10px}
   .resa-form label{font-size:.78rem;font-weight:700;color:var(--violet);display:block;margin-bottom:3px}
   .note{background:var(--violet-clair);border-radius:12px}
-  .lien-tenup{color:var(--violet);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--violet)}
-  .lien-tenup:hover{color:#1d0c25}
   .btn-mini{background:#fff;color:var(--violet);border:1.5px solid var(--violet);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
   .btn-mini:hover{background:var(--violet-clair)}
   footer{text-align:center;color:#7d7391;font-size:.82rem;padding:20px}
-  .ligne-partage{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-  .ligne-partage input{flex:1;min-width:240px;background:var(--or-clair);font-weight:600;color:var(--violet)}
   #statutSynchro{
     display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 16px;border-radius:999px;
     background:var(--violet-2);color:#e8dff2;font-size:.78rem;font-weight:600;letter-spacing:.5px;
@@ -108,8 +114,7 @@
   <section id="parametres" class="visible">
     <div class="carte">
       <h2>👤 Les 5 participants</h2>
-      <p>Saisissez le nom des 5 participants et, pour chaque joueur, son <strong>pseudo Ten'Up</strong> (identifiant FFT) pour faciliter la réservation des courts. Le calendrier des 10 matchs est généré automatiquement (championnat aller simple : chacun rencontre chacun une fois).</p>
-      <p class="note" style="margin-top:8px;padding:10px 14px;font-size:.85rem;color:var(--violet)">🔗 <strong>Connexion Ten'Up :</strong> la FFT ne fournit pas d'API publique, la webapp ne collecte donc <strong>jamais vos mots de passe</strong>. Chaque participant réserve son court (Cité U ou Charlety) sur <a class="lien-tenup" href="https://tenup.fft.fr/" target="_blank" rel="noopener">Ten'Up (tenup.fft.fr)</a>, puis synchronise sa réservation dans l'onglet « Matchs » (bouton « Réserver le court ») : la date, l'heure et le court du match se mettent à jour automatiquement.</p>
+      <p>Saisissez le nom des 5 participants. Le calendrier des 10 matchs est généré automatiquement (championnat aller simple : chacun rencontre chacun une fois). Dans l'onglet « Matchs », chaque participant planifie la date et l'heure, saisit le court (Cité U ou Charlety) et entre les scores.</p>
       <div class="grille-joueurs" id="champsJoueurs"></div>
       <div class="carte note" id="cartePartage" style="margin-top:18px"></div>
       <div class="actions">
@@ -142,7 +147,7 @@
   </section>
 
 </main>
-<footer>Le Master Last Gen — données centralisées et synchronisées en temps réel entre les participants<br><small>Ten'Up est un service de la FFT (<a class="lien-tenup" href="https://tenup.fft.fr/" target="_blank" rel="noopener">tenup.fft.fr</a>) — cette webapp ne collecte aucun identifiant ni mot de passe FFT, les réservations sont synchronisées manuellement par les participants.</small></footer>
+<footer>Le Master Last Gen — données centralisées et synchronisées en temps réel entre les participants</footer>
 <div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--violet);color:#fff;padding:10px 20px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:100"></div>
 <script>
 /* ================= Le Master Last Gen — poule unique de 5 ================= */
@@ -150,13 +155,11 @@ const CLE = "masterLastGen_v1";
 let etat = charger();
 
 function etatParDefaut(){
-  return { joueurs:["","","","",""], tenup:["","","","",""], matchs:[] };
+  return { joueurs:["","","","",""], matchs:[] };
 }
 function migrer(d){
   d.joueurs = Array.isArray(d.joueurs) ? d.joueurs.slice(0,5) : [];
   while(d.joueurs.length<5) d.joueurs.push("");
-  d.tenup = Array.isArray(d.tenup) ? d.tenup.slice(0,5) : [];
-  while(d.tenup.length<5) d.tenup.push("");
   if(!Array.isArray(d.matchs)) d.matchs = [];
   d.matchs.forEach(m=>{
     m.sets = Array.isArray(m.sets) && m.sets.length===3 ? m.sets : [["","",""],["","",""],["","",""]];
@@ -167,7 +170,6 @@ function migrer(d){
     const r0 = m.resa||{};
     m.resa = {lieu:r0.lieu||r0.club||"",court:r0.court||"",date:r0.date||"",heure:r0.heure||""};
   });
-  if(!Array.isArray(d.tenup) || d.tenup.length!==5) d.tenup = ["","","","",""];
   if(!Array.isArray(d.joueurs) || d.joueurs.length!==5) d.joueurs = ["","","","",""];
   return d;
 }
@@ -290,13 +292,8 @@ function afficherJoueurs(){
     const lab = document.createElement("label"); lab.textContent = "Joueur "+(i+1)+" 🎾";
     const inp = document.createElement("input");
     inp.type = "text"; inp.placeholder = "Nom du joueur"; inp.value = etat.joueurs[i]; inp.id = "j"+i;
-    const lab2 = document.createElement("label"); lab2.textContent = "Pseudo Ten'Up (FFT)";
-    lab2.style.cssText = "margin-top:8px;font-size:.75rem;color:#6b5a86";
-    const inp2 = document.createElement("input");
-    inp2.type = "text"; inp2.placeholder = "pseudo Ten'Up"; inp2.value = etat.tenup[i]; inp2.id = "t"+i;
     inp.addEventListener("input", ()=>{ etat.joueurs[i] = inp.value; sauver(); });
-    inp2.addEventListener("input", ()=>{ etat.tenup[i] = inp2.value; sauver(); });
-    d.appendChild(lab); d.appendChild(inp); d.appendChild(lab2); d.appendChild(inp2);
+    d.appendChild(lab); d.appendChild(inp);
     cont.appendChild(d);
   }
 }
@@ -334,12 +331,6 @@ function basculerFormResa(tr, m){
   const td = document.createElement("td"); td.colSpan = 6;
   const div = document.createElement("div"); div.className = "resa-form";
   const r = m.resa || {lieu:"",court:"",date:"",heure:""};
-  function ligne(labelText, el){
-    const l = document.createElement("div"); l.className = "ligne";
-    const c = document.createElement("div"); c.style.flex = "1";
-    const lab = document.createElement("label"); lab.textContent = labelText;
-    c.appendChild(lab); c.appendChild(el); l.appendChild(c); return l;
-  }
   const selLieu = document.createElement("select");
   ["","Cité U","Charlety"].forEach(v=>{
     const o = document.createElement("option"); o.value = v; o.textContent = v || "— Choisissez le lieu —";
@@ -586,7 +577,7 @@ function afficherClassement(){
     html += '<tr'+(idx===0?' style="background:var(--or-clair)"':'')+'>'
       +'<td><strong>'+(idx+1)+'</strong>'+(idx===0?' 🏆':'')+'</td>'
       +'<td class="joueur">'+escapeHtml(nomJoueur(s.i))+'</td>'
-      +'<td class="joueur">'+nomJoueur(s.i)+'</td><td><strong>'+s.pts+'</strong></td><td>'+s.j+'</td><td>'+s.g+'</td><td>'+s.p+'</td>'
+      +'<td><strong>'+s.pts+'</strong></td><td>'+s.j+'</td><td>'+s.g+'</td><td>'+s.p+'</td>'
       +'<td>'+(s.diffS>0?'+':'')+s.diffS+' ('+s.sP+'-'+s.sC+')</td><td>'+(s.diffJ>0?'+':'')+s.diffJ+' ('+s.jP+'-'+s.jC+')</td></tr>';
   });
   html += '</tbody></table>';
