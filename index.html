@@ -6,98 +6,69 @@
 <title>Le Master Last Gen</title>
 <style>
   :root{
-    --violet:#2e1338; --violet-2:#46285c; --violet-clair:#efe7f6;
-    --or:#ffd700; --or-clair:#fff6d6; --fond:#f5f5f0; --texte:#241731;
-    --gris:#a9a9c0; --rouge:#b3261e; --ombre:0 2px 12px rgba(46,19,56,.10);
+    --violet:#2e1338; --violet-2:#46285c; --violet-clair:#efe7f6; --violet-texte:#6b5a86;
+    --or:#ffd700; --or-clair:#fff8d6; --fond:#f5f5f0; --blanc:#ffffff;
+    --vert:#2e7d4f; --rouge:#b03030;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--texte);min-height:100vh;
-    background-color:var(--fond);
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--fond) ;color:var(--violet);
     background-image:
-      repeating-linear-gradient(45deg,rgba(46,19,56,.035) 0 2px,transparent 2px 16px),
-      repeating-linear-gradient(-45deg,rgba(46,19,56,.035) 0 2px,transparent 2px 16px);
-  }
-  header{
-    background:linear-gradient(135deg,var(--violet),var(--violet-2));
-    color:#fff;padding:24px 20px 16px;text-align:center;
-  }
-  header::after{
-    content:"";display:block;height:10px;margin-top:16px;border-radius:999px;
-    background:repeating-linear-gradient(115deg,var(--or) 0 30px,var(--violet-2) 30px 60px);
-  }
-  .monogramme{
-    width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:var(--or);color:var(--violet);
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;letter-spacing:1px;
-    box-shadow:0 0 0 4px rgba(255,215,0,.25);
-  }
-  header h1{font-size:1.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:800}
-  header h1 span{color:var(--or)}
-  header p{color:#cfc3dd;font-size:.85rem;margin-top:4px;text-transform:uppercase;letter-spacing:1.5px}
-  nav{display:flex;justify-content:center;gap:10px;background:var(--violet);padding:8px 10px 16px;flex-wrap:wrap}
-  nav button{
-    background:var(--violet-2);color:#e8dff2;border:none;padding:9px 20px;font-size:.9rem;
-    cursor:pointer;border-radius:999px;font-weight:700;transition:.15s;
-  }
-  nav button:hover{background:#573a6e;color:#fff}
-  nav button.actif{background:var(--or);color:var(--violet)}
-  main{max-width:1050px;margin:0 auto;padding:22px}
+      repeating-linear-gradient(45deg, rgba(46,19,56,.035) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(46,19,56,.035) 0 2px, transparent 2px 26px);
+    min-height:100vh}
+  header{background:var(--violet);color:#fff;padding:26px 16px 30px;text-align:center;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+    background:repeating-linear-gradient(-45deg, var(--or) 0 14px, var(--violet-2) 14px 28px)}
+  .monogramme{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;
+    border:2px solid var(--or);color:var(--or);font-size:1.35rem;font-weight:700;letter-spacing:2px;margin-bottom:10px;
+    font-family:Georgia,serif}
+  header h1{font-size:2rem;letter-spacing:1px}
+  header h1 span{color:var(--or);font-style:italic}
+  header p{color:#d9cfeb;margin-top:6px;font-size:.95rem}
+  nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px;background:var(--violet-2);position:sticky;top:0;z-index:10}
+  nav button{background:transparent;color:#e8dff2;border:1.5px solid #6b4a85;border-radius:999px;padding:8px 18px;
+    font-size:.9rem;font-family:inherit;font-weight:700;cursor:pointer;transition:.15s}
+  nav button:hover{border-color:var(--or);color:var(--or)}
+  nav button.actif{background:var(--or);color:var(--violet);border-color:var(--or)}
+  main{max-width:980px;margin:0 auto;padding:20px 14px 60px}
   section{display:none}
-  section.visible{display:block;animation:fade .25s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .carte{background:#fff;border-radius:16px;box-shadow:var(--ombre);padding:22px;margin-bottom:18px}
-  h2{color:var(--violet);margin-bottom:14px;font-size:1.2rem;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px}
-  h2::after{content:"";flex:0 0 34px;height:3px;border-radius:2px;background:var(--or);margin-left:2px}
-  h3{color:var(--violet);margin:16px 0 8px;font-size:1rem;text-transform:uppercase;letter-spacing:.5px}
-  .bouton{
-    background:var(--violet);color:#fff;border:none;border-radius:999px;padding:10px 22px;
-    font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;
-  }
-  .bouton:hover{background:#1d0c25}
+  section.visible{display:block}
+  .carte{background:var(--blanc);border:1.5px solid #e0d8e8;border-radius:14px;padding:20px;margin-bottom:18px;
+    box-shadow:0 2px 10px rgba(46,19,56,.06)}
+  .carte h2{font-size:1.15rem;margin-bottom:10px;color:var(--violet)}
+  .carte p{font-size:.92rem;line-height:1.5;color:#4a3a5c}
+  .grille-joueurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .champ-joueur{display:flex;flex-direction:column;gap:4px}
+  .champ-joueur label{font-size:.8rem;font-weight:700;color:var(--violet-texte)}
+  .champ-joueur input{padding:9px 12px;border:1.5px solid #ddd7e8;border-radius:8px;font-family:inherit;font-size:.95rem}
+  .champ-joueur input:focus{outline:none;border-color:var(--violet-2)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .bouton{background:var(--violet);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-family:inherit;
+    font-size:.9rem;font-weight:700;cursor:pointer;transition:.15s}
+  .bouton:hover{background:var(--violet-2)}
   .bouton.or{background:var(--or);color:var(--violet)}
-  .bouton.or:hover{background:#eac400}
-  .bouton.danger{background:#fff;color:var(--rouge);border:1.5px solid var(--rouge)}
-  input[type=text],input[type=date],input[type=time],input[type=number],select{
-    padding:9px 12px;border:1.5px solid #ddd7e8;border-radius:10px;font-size:.95rem;background:#fff;color:var(--texte);
-  }
-  input:focus,select:focus{outline:none;border-color:var(--violet)}
-  table{width:100%;border-collapse:collapse;font-size:.95rem}
-  th{background:var(--violet);color:#fff;padding:10px 8px;text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
-  th:first-child{border-radius:10px 0 0 0}
-  th:last-child{border-radius:0 10px 0 0}
-  td{padding:10px 8px;border-bottom:1px solid #efeaf4}
-  tr:hover td{background:#faf8fd}
-  .premier td{background:var(--or-clair)}
-  .badge-joue{background:var(--violet-clair);color:var(--violet);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
-  .badge-attente{background:var(--or-clair);color:#8a6d00;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
-  .sets{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .set-input{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;color:#6b5a86;font-weight:600}
-  .set-input input{width:52px;text-align:center}
-  .joueur{font-weight:700;color:var(--violet)}
-  .vide{text-align:center;color:var(--gris);padding:26px 10px;font-style:italic}
-  .regle{display:flex;gap:12px;margin:10px 0;line-height:1.55}
-  .regle .num{
-    min-width:30px;height:30px;border-radius:50%;background:var(--violet);color:var(--or);
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0;margin-top:2px;
-  }
-  .grille-joueurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
-  .grille-joueurs label{font-size:.85rem;font-weight:700;color:var(--violet);display:block;margin-bottom:5px}
-  .grille-joueurs input{width:100%}
-  .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-  .match-ligne td{vertical-align:middle}
-  .date-heure{display:flex;gap:6px;flex-wrap:wrap}
-  .date-heure input{font-size:.85rem;padding:6px 8px}
-  .noms-affiches{min-width:190px;display:inline-block}
-  .toast{
-    position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--violet);color:#fff;
-    padding:12px 24px;border-radius:999px;border-left:5px solid var(--or);box-shadow:0 4px 16px rgba(46,19,56,.35);
-    opacity:0;pointer-events:none;transition:.3s;z-index:50;
-  }
-  .toast.visible{opacity:1}
-  .resa-badge{background:var(--violet-clair);color:var(--violet);font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:999px;display:inline-flex;flex-direction:column;gap:1px}
-  .resa-badge small{font-weight:400;color:#6b5a86;font-size:.72rem}
-  .resa-form{background:#faf8fd;border:1.5px dashed var(--violet);border-radius:14px;padding:14px;margin:6px 0}
-  .resa-form .ligne{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+  .bouton.or:hover{background:#ffe44d}
+  .bouton.danger{background:transparent;color:var(--rouge);border:1.5px solid var(--rouge)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th{background:var(--violet);color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;padding:8px 6px;text-align:left}
+  td{padding:9px 6px;border-bottom:1px solid #eee6f2;font-size:.88rem;vertical-align:middle}
+  tr:nth-child(even) td{background:#faf8fc}
+  .journee-titre{background:var(--or-clair);color:var(--violet);font-weight:700;font-size:.85rem;padding:6px 8px;border-radius:8px;margin-top:14px;display:inline-block}
+  .statut{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .statut.prevu{background:#eee6f2;color:var(--violet)}
+  .statut.joue{background:#e3f2e8;color:var(--vert)}
+  .statut.wo{background:#fdeaea;color:var(--rouge)}
+  .score-input{width:52px;padding:6px 4px;text-align:center;border:1.5px solid #ddd7e8;border-radius:6px;font-family:inherit;font-size:.9rem}
+  .score-input:focus{outline:none;border-color:var(--violet-2)}
+  .separateur-sets{color:#a9a9c0;margin:0 4px}
+  .wo-label{display:flex;align-items:center;gap:5px;font-size:.82rem;color:#4a3a5c;white-space:nowrap}
+  input[type=checkbox]{accent-color:var(--violet);width:16px;height:16px}
+  .date-input{padding:6px 8px;border:1.5px solid #ddd7e8;border-radius:6px;font-family:inherit;font-size:.85rem}
+  .resa-info{font-size:.8rem;color:#4a3a5c;line-height:1.45}
+  .resa-info strong{color:var(--violet)}
+  .lien-resa{background:none;border:none;color:var(--violet);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:.8rem;padding:0}
+  .resa-form{background:var(--violet-clair);border-radius:10px;padding:10px;margin-top:6px}
+  .resa-form .ligne{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
   .resa-form .ligne:last-child{margin-bottom:0}
   .resa-form input,.resa-form select{font-size:.88rem;padding:7px 10px}
   .resa-form label{font-size:.78rem;font-weight:700;color:var(--violet);display:block;margin-bottom:3px}
@@ -124,7 +95,7 @@
   <div class="monogramme">MLG</div>
   <h1>Le <span>Master</span> Last Gen</h1>
   <p>Tournoi de tennis — poule unique de 5 joueurs</p>
-  <div id="statutSynchro">⚪ Mode local</div>
+  <div id="statutSynchro">🟠 Connexion au stockage central…</div>
 </header>
 <nav>
   <button data-onglet="parametres" class="actif">⚙️ Joueurs</button>
@@ -151,7 +122,7 @@
   <section id="matchs">
     <div class="carte">
       <h2>📅 Calendrier des matchs</h2>
-      <p style="margin-bottom:14px;color:#6b5a86;font-size:.9rem">Planifiez la date et l'heure de chaque match, puis saisissez le score : 2 sets de 4 jeux gagnants (tie-break à 3-3, noté 4-3), super tie-break à 10 points à 1 set partout. Cochez « WO » en cas de forfait.</p>
+      <p>Planifiez la date et l'heure de chaque match, puis saisissez le score : 2 sets de 4 jeux gagnants (tie-break à 3-3, noté 4-3), super tie-break à 10 points à 1 set partout. Cochez « WO » en cas de forfait.</p>
       <div id="listeMatchs"></div>
     </div>
   </section>
@@ -166,25 +137,15 @@
   <section id="regles">
     <div class="carte">
       <h2>📜 Règles du tournoi</h2>
-      <div class="regle"><div class="num">1</div><div><strong>Formule.</strong> Poule unique de 5 joueurs. Chaque joueur affronte chacun des autres une seule fois, soit <strong>10 matchs</strong> au total (championnat aller simple).</div></div>
-      <div class="regle"><div class="num">2</div><div><strong>Format des matchs.</strong> Chaque match se joue en <strong>2 sets</strong> + <strong>super tie-break</strong> en cas d'égalité à 1 set partout.</div></div>
-      <div class="regle"><div class="num">3</div><div><strong>Les sets.</strong> Chaque set se joue au meilleur des 6 jeux : le premier à <strong>4 jeux gagnants</strong> remporte le set (4-0, 4-1, 4-2 ou 4-3). En cas d'égalité à <strong>3 jeux partout</strong>, un tie-break à 7 points (écart de 2) départage les joueurs : le set se termine alors 4-3.</div></div>
-      <div class="regle"><div class="num">4</div><div><strong>Super tie-break.</strong> Si les deux joueurs gagnent chacun un set (1-1), un super tie-break à <strong>10 points</strong> (écart de 2) est joué et désigne le vainqueur du match. Il compte pour un set gagnant dans le classement.</div></div>
-      <div class="regle"><div class="num">5</div><div><strong>Saisie des scores.</strong> Le score se saisit en jeux par set (ex. 4-2, 3-4) et en points pour le super tie-break (ex. 10-8). Un match est validé dès qu'un joueur remporte 2 sets, ou 1 set + le super tie-break.</div></div>
-      <div class="regle"><div class="num">6</div><div><strong>Attribution des points.</strong> Victoire = <strong>2 points</strong>, défaite = <strong>1 point</strong>. En cas de forfait (WO) : le vainqueur reçoit <strong>2 points</strong>, le perdant <strong>0 point</strong>.</div></div>
-      <div class="regle"><div class="num">7</div><div><strong>Départ des matchs.</strong> L'horaire de chaque match est fixé à l'avance par les participants via l'onglet « Matchs » (date et heure). Tout retard de plus de 15 minutes sans nouvelle est considéré comme forfait (WO).</div></div>
-      <div class="regle"><div class="num">8</div><div><strong>Neuvième joueur.</strong> Chaque joueur dispose d'un « bye » (tour de repos) : à chaque journée, un participant ne joue pas.</div></div>
-      <div class="regle"><div class="num">9</div><div><strong>Départage en cas d'égalité.</strong> Le classement est établi dans l'ordre : 1) points, 2) différence de sets, 3) différence de jeux, 4) victoires, 5) tirage au sort.</div></div>
-      <div class="regle"><div class="num">10</div><div><strong>Balle neuve & fair-play.</strong> Les appels litigieux se règlent en faveur de l'adversaire. Le vainqueur du tournoi (1er du classement final) remporte le titre de <strong>Master Last Gen</strong> 🏆.</div></div>
+      <div id="listeRegles"></div>
     </div>
   </section>
 
 </main>
-<footer>Le Master Last Gen — en mode partagé, les données sont synchronisées via un stockage en ligne (jsonblob.com)</footer>
-<div class="toast" id="toast"></div>
-
+<footer>Le Master Last Gen — données centralisées et synchronisées en temps réel entre les participants<br><small>Ten'Up est un service de la FFT (<a class="lien-tenup" href="https://tenup.fft.fr/" target="_blank" rel="noopener">tenup.fft.fr</a>) — cette webapp ne collecte aucun identifiant ni mot de passe FFT, les réservations sont synchronisées manuellement par les participants.</small></footer>
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--violet);color:#fff;padding:10px 20px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:100"></div>
 <script>
-"use strict";
+/* ================= Le Master Last Gen — poule unique de 5 ================= */
 const CLE = "masterLastGen_v1";
 let etat = charger();
 
@@ -192,7 +153,15 @@ function etatParDefaut(){
   return { joueurs:["","","","",""], tenup:["","","","",""], matchs:[] };
 }
 function migrer(d){
-  (d.matchs||[]).forEach(m=>{
+  d.joueurs = Array.isArray(d.joueurs) ? d.joueurs.slice(0,5) : [];
+  while(d.joueurs.length<5) d.joueurs.push("");
+  d.tenup = Array.isArray(d.tenup) ? d.tenup.slice(0,5) : [];
+  while(d.tenup.length<5) d.tenup.push("");
+  if(!Array.isArray(d.matchs)) d.matchs = [];
+  d.matchs.forEach(m=>{
+    m.sets = Array.isArray(m.sets) && m.sets.length===3 ? m.sets : [["","",""],["","",""],["","",""]];
+    m.sets = m.sets.map(s=>Array.isArray(s)&&s.length===2?s:["",""]);
+    m.joue = m.joue===true;
     m.wo = m.wo===true;
     m.woVainqueur = (m.woVainqueur===0||m.woVainqueur===1)?m.woVainqueur:null;
     const r0 = m.resa||{};
@@ -208,80 +177,91 @@ function charger(){
 }
 function sauver(){
   localStorage.setItem(CLE, JSON.stringify(etat));
-  if(idBin){ modifLocale = true; majStatutSynchro("envoi"); programmerEnvoi(); }
+  modifLocale = true;
+  majStatutSynchro("envoi");
+  programmerEnvoi();
 }
 
-/* ---------- Synchronisation en ligne (jsonblob.com, sans compte ni mot de passe) ---------- */
-const API_BLOB = "https://jsonblob.com/api/jsonBlob";
-let idBin = new URLSearchParams(location.search).get("b");
+/* ---------- Synchronisation centralisée (textdb.dev, sans compte ni mot de passe) ----------
+   Tous les participants partagent le même stockage à clé fixe : dès l'ouverture du site,
+   chacun voit et modifie exactement les mêmes données, sans activation ni lien spécial. */
+const URL_DATA = "https://textdb.dev/api/data/mlg-poule5-x7K9qZ42";
 let modifLocale = false;
-let etatDistant = null;
+let etatDistant = "";
 let minuteurEnvoi = null;
+let envoiEnCours = false;
 
-function urlPartage(){
-  return idBin ? location.origin + location.pathname + "?b=" + idBin : "";
-}
 function majStatutSynchro(s){
   const el = document.getElementById("statutSynchro");
   if(!el) return;
-  if(!idBin){ el.textContent = "⚪ Mode local — activez le partage"; return; }
-  if(s === "envoi") el.textContent = "🟠 Synchronisation…";
-  else if(s === "erreur") el.textContent = "⚠️ Synchronisation interrompue";
-  else el.textContent = "🟢 Synchronisé — temps réel (~5 s)";
+  if(s === "attente") el.textContent = "🟠 Connexion au stockage central…";
+  else if(s === "envoi") el.textContent = "🟠 Envoi des données…";
+  else if(s === "erreur") el.textContent = "⚠️ Hors ligne — nouvelle tentative en cours";
+  else el.textContent = "🟢 Centralisé — temps réel (~5 s)";
 }
 function rafraichirTout(force){
   const actif = document.activeElement;
   if(actif && actif.closest && (actif.closest("#listeMatchs") || actif.closest("#champsJoueurs")) && !force) return;
   afficherJoueurs(); afficherMatchs(); afficherClassement();
 }
-async function chargerDistant(){
-  const r = await fetch(API_BLOB + "/" + idBin, {headers:{"Accept":"application/json"}});
-  if(!r.ok) throw new Error("HTTP " + r.status);
-  const d = await r.json();
-  etatDistant = JSON.stringify(d);
-  etat = migrer(d);
-  sauver();
-  rafraichirTout(true);
-}
-async function creerBin(){
-  const r = await fetch(API_BLOB, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(etat)});
-  if(!r.ok) throw new Error("HTTP " + r.status);
-  const loc = r.headers.get("Location");
-  if(!loc) throw new Error("Emplacement du bin inconnu");
-  idBin = loc.split("/").pop();
-  history.replaceState(null, "", location.pathname + "?b=" + idBin);
-  majStatutSynchro("ok");
-}
 function programmerEnvoi(){
   clearTimeout(minuteurEnvoi);
   minuteurEnvoi = setTimeout(envoyerDistant, 700);
 }
 async function envoyerDistant(){
-  if(!idBin) return;
+  clearTimeout(minuteurEnvoi);
+  if(envoiEnCours){ minuteurEnvoi = setTimeout(envoyerDistant, 1000); return; }
+  envoiEnCours = true;
   try{
-    const r = await fetch(API_BLOB + "/" + idBin, {method:"PUT", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(etat)});
+    const corps = JSON.stringify(etat);
+    const r = await fetch(URL_DATA, {method:"POST", headers:{"Content-Type":"text/plain"}, body: corps});
     if(!r.ok) throw new Error("HTTP " + r.status);
-    etatDistant = JSON.stringify(etat);
+    etatDistant = corps;
     modifLocale = false;
+    majStatutSynchro("ok");
+  }catch(e){
+    majStatutSynchro("erreur");
+    minuteurEnvoi = setTimeout(envoyerDistant, 4000);
+  }finally{ envoiEnCours = false; }
+}
+async function lireDistant(){
+  if(modifLocale || envoiEnCours) return;
+  try{
+    const r = await fetch(URL_DATA + "?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const texte = (await r.text()).trim();
+    if(!texte || texte === etatDistant || texte === JSON.stringify(etat)){ majStatutSynchro("ok"); return; }
+    const d = JSON.parse(texte);
+    if(!d || !Array.isArray(d.joueurs)) return;
+    etatDistant = texte;
+    etat = migrer(d);
+    localStorage.setItem(CLE, JSON.stringify(etat));
+    rafraichirTout();
     majStatutSynchro("ok");
   }catch(e){ majStatutSynchro("erreur"); }
 }
-setInterval(async ()=>{
-  if(!idBin || modifLocale) return;
+async function demarrerSynchro(){
   try{
-    const r = await fetch(API_BLOB + "/" + idBin, {headers:{"Accept":"application/json"}});
-    if(!r.ok) return;
-    const d = await r.json();
-    const s = JSON.stringify(d);
-    if(s !== etatDistant && s !== JSON.stringify(etat)){
-      etatDistant = s;
-      etat = migrer(d);
-      sauver();
-      rafraichirTout();
-      majStatutSynchro("ok");
+    const r = await fetch(URL_DATA + "?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const texte = (await r.text()).trim();
+    if(texte){
+      try{
+        const d = JSON.parse(texte);
+        if(d && Array.isArray(d.joueurs) && d.joueurs.some(n=>n && String(n).trim())){
+          etatDistant = texte;
+          etat = migrer(d);
+          localStorage.setItem(CLE, JSON.stringify(etat));
+          rafraichirTout(true);
+        }
+      }catch(e){}
+    } else if(etat.joueurs.some(n=>n && String(n).trim())){
+      envoyerDistant();
     }
-  }catch(e){ majStatutSynchro("erreur"); }
-}, 5000);
+    majStatutSynchro("ok");
+  }catch(e){ majStatutSynchro("erreur"); setTimeout(demarrerSynchro, 4000); }
+  setInterval(lireDistant, 5000);
+}
 
 function toast(msg){
   const t = document.getElementById("toast");
@@ -303,131 +283,95 @@ document.querySelectorAll("nav button").forEach(b=>{
 
 /* ---------- Joueurs ---------- */
 function afficherJoueurs(){
-  const c = document.getElementById("champsJoueurs");
-  c.innerHTML = "";
+  const cont = document.getElementById("champsJoueurs");
+  cont.innerHTML = "";
   for(let i=0;i<5;i++){
-    const div = document.createElement("div");
-    div.innerHTML = `<label>Joueur ${i+1}</label>`;
+    const d = document.createElement("div"); d.className = "champ-joueur";
+    const lab = document.createElement("label"); lab.textContent = "Joueur "+(i+1)+" 🎾";
     const inp = document.createElement("input");
-    inp.type = "text"; inp.placeholder = "Nom du joueur " + (i+1);
-    inp.value = etat.joueurs[i];
+    inp.type = "text"; inp.placeholder = "Nom du joueur"; inp.value = etat.joueurs[i]; inp.id = "j"+i;
+    const lab2 = document.createElement("label"); lab2.textContent = "Pseudo Ten'Up (FFT)";
+    lab2.style.cssText = "margin-top:8px;font-size:.75rem;color:#6b5a86";
+    const inp2 = document.createElement("input");
+    inp2.type = "text"; inp2.placeholder = "pseudo Ten'Up"; inp2.value = etat.tenup[i]; inp2.id = "t"+i;
     inp.addEventListener("input", ()=>{ etat.joueurs[i] = inp.value; sauver(); });
-    div.appendChild(inp);
-    const lab = document.createElement("label");
-    lab.style.cssText = "margin-top:8px;font-size:.75rem;color:#6b5a86";
-    lab.textContent = "🎾 Pseudo Ten'Up";
-    const tinp = document.createElement("input");
-    tinp.type = "text"; tinp.placeholder = "Identifiant FFT / pseudo Ten'Up";
-    tinp.value = etat.tenup[i] || "";
-    tinp.addEventListener("input", ()=>{ etat.tenup[i] = tinp.value; sauver(); });
-    div.appendChild(lab); div.appendChild(tinp);
-    c.appendChild(div);
+    inp2.addEventListener("input", ()=>{ etat.tenup[i] = inp2.value; sauver(); });
+    d.appendChild(lab); d.appendChild(inp); d.appendChild(lab2); d.appendChild(inp2);
+    cont.appendChild(d);
   }
 }
 
-/* Round-robin pour 5 joueurs : 5 journées de 2 matchs (1 bye/journée) */
+/* ---------- Calendrier round-robin (méthode du cercle, 5 journées × 2 matchs) ---------- */
 function calendrierPoule(){
-  const arr = [0,1,2,3,4,null];
+  const joueurs = [0,1,2,3,4,null];
   const journees = [];
-  for(let r=0;r<arr.length-1;r++){
-    const ms = [];
-    for(let i=0;i<arr.length/2;i++){
-      const a = arr[i], b = arr[arr.length-1-i];
-      if(a!==null && b!==null) ms.push({j1:a, j2:b, date:"", heure:"", sets:[["",""],["",""],["",""]], wo:false, woVainqueur:null, resa:{lieu:"",court:"",date:"",heure:""}, joue:false});
+  for(let j=0;j<5;j++){
+    const matchs = [];
+    for(let i=0;i<3;i++){
+      const a = joueurs[i], b = joueurs[5-i];
+      if(a!==null && b!==null) matchs.push({j1:a, j2:b});
     }
-    journees.push(ms);
-    const fixe = arr[0];
-    const rest = arr.slice(1);
-    rest.unshift(rest.pop());
-    arr.splice(0, arr.length, fixe, ...rest);
+    journees.push(matchs);
+    joueurs.splice(1, 0, joueurs.pop());
   }
   return journees;
 }
 
-document.getElementById("btnGenerer").addEventListener("click", ()=>{
-  const noms = etat.joueurs.map(n=>n.trim());
-  if(new Set(noms).size !== 5 || noms.includes("")){
-    toast("Veuillez saisir 5 noms de joueurs différents."); return;
-  }
-  if(etat.matchs.length && !confirm("Régénérer le calendrier effacera les scores et horaires existants. Continuer ?")) return;
-  const journees = calendrierPoule();
-  etat.matchs = [];
-  let id = 0;
-  journees.forEach((ms, j)=>{
-    ms.forEach(m=>{
-      etat.matchs.push({ id: id++, journee: j+1, j1: m.j1, j2: m.j2, date:"", heure:"", sets:[["",""],["",""],["",""]], wo:false, woVainqueur:null, resa:{lieu:"",court:"",date:"",heure:""}, joue:false });
-    });
-  });
-  sauver(); afficherMatchs(); afficherClassement();
-  if(!idBin){
-    creerBin().then(()=>{ sauver(); afficherCartePartage(); toast("Calendrier généré ✔ Partagez le lien (onglet Joueurs) pour saisir à plusieurs."); })
-      .catch(()=>{ toast("Calendrier généré (mode local — synchronisation indisponible)."); });
-  }else{
-    toast("Calendrier généré : 10 matchs en 5 journées.");
-  }
-  document.querySelector('nav button[data-onglet="matchs"]').click();
-});
-
-document.getElementById("btnReinit").addEventListener("click", ()=>{
-  if(!confirm("Tout effacer (joueurs, calendrier, scores) ?")) return;
-  etat = etatParDefaut(); sauver();
-  afficherJoueurs(); afficherMatchs(); afficherClassement();
-  document.querySelector('nav button[data-onglet="parametres"]').click();
-  toast("Tournoi réinitialisé.");
-});
-
-/* ---------- Matchs ---------- */
 function nomJoueur(i){ return etat.joueurs[i] || "Joueur " + (i+1); }
-
 function escapeHtml(s){
-  return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 
+/* ---------- Réservation de court (Cité U / Charlety) ---------- */
 function basculerFormResa(tr, m){
-  const voisin = tr.nextElementSibling;
-  if(voisin && voisin.classList.contains("resa-ligne")){ voisin.remove(); return; }
-  document.querySelectorAll("tr.resa-ligne").forEach(x=>x.remove());
-  const r = m.resa;
-  const row = document.createElement("tr"); row.className = "resa-ligne";
+  let form = tr.nextElementSibling;
+  if(form && form.classList.contains("resa-form-tr")){
+    form.remove();
+    return;
+  }
+  form = document.createElement("tr"); form.className = "resa-form-tr";
   const td = document.createElement("td"); td.colSpan = 6;
-  td.innerHTML = `<div class="resa-form">
-    <strong>🏟️ Réserver le court</strong>
-    <p style="font-size:.8rem;color:#6b5a86;margin:4px 0 10px">Réservez le créneau sur <a class="lien-tenup" href="https://tenup.fft.fr/" target="_blank" rel="noopener">Ten'Up ↗</a> (compte : ${escapeHtml(etat.tenup[m.j1]||nomJoueur(m.j1))}), puis renseignez la date, l'heure, le numéro du court et le lieu. La date et l'heure du match se mettent à jour automatiquement.</p>
-    <div class="ligne">
-      <div><label>Date</label><input type="date" data-f="date"></div>
-      <div><label>Heure</label><input type="time" data-f="heure"></div>
-      <div><label>N° de court</label><input type="text" data-f="court" placeholder="1, 2, B…" value=""></div>
-      <div><label>Lieu</label><select data-f="lieu">
-        <option value="">— Sélectionner —</option>
-        <option value="Cité U">Cité U</option>
-        <option value="Charlety">Charlety</option>
-      </select></div>
-    </div>
-    <div class="ligne">
-      <button class="bouton or" data-a="ok">Synchroniser</button>
-      <button class="btn-mini" data-a="del">Dissocier</button>
-    </div>
-  </div>`;
-  row.appendChild(td);
-  tr.after(row);
-  const q = f => row.querySelector('[data-f="'+f+'"]');
-  q("date").value = r.date||m.date||""; q("heure").value = r.heure||m.heure||"";
-  q("court").value = r.court||""; q("lieu").value = r.lieu||"";
-  row.querySelector('[data-a="ok"]').addEventListener("click", ()=>{
-    if(!q("lieu").value){ toast("Sélectionnez le lieu : Cité U ou Charlety."); return; }
-    m.resa = { lieu:q("lieu").value, court:q("court").value.trim(),
-      date:q("date").value, heure:q("heure").value };
-    if(m.resa.date) m.date = m.resa.date;
-    if(m.resa.heure) m.heure = m.resa.heure;
+  const div = document.createElement("div"); div.className = "resa-form";
+  const r = m.resa || {lieu:"",court:"",date:"",heure:""};
+  function ligne(labelText, el){
+    const l = document.createElement("div"); l.className = "ligne";
+    const c = document.createElement("div"); c.style.flex = "1";
+    const lab = document.createElement("label"); lab.textContent = labelText;
+    c.appendChild(lab); c.appendChild(el); l.appendChild(c); return l;
+  }
+  const selLieu = document.createElement("select");
+  ["","Cité U","Charlety"].forEach(v=>{
+    const o = document.createElement("option"); o.value = v; o.textContent = v || "— Choisissez le lieu —";
+    if(r.lieu===v) o.selected = true; selLieu.appendChild(o);
+  });
+  const inpCourt = document.createElement("input"); inpCourt.type="text"; inpCourt.placeholder="N° de court"; inpCourt.value=r.court||""; inpCourt.style.width="110px";
+  const inpDate = document.createElement("input"); inpDate.type="date"; inpDate.value=r.date||"";
+  const inpHeure = document.createElement("input"); inpHeure.type="time"; inpHeure.value=r.heure||"";
+  const ligne1 = document.createElement("div"); ligne1.className="ligne";
+  const c1 = document.createElement("div"); c1.style.flex="1"; const lab1=document.createElement("label"); lab1.textContent="Lieu du court"; c1.appendChild(lab1); c1.appendChild(selLieu);
+  const c2 = document.createElement("div"); c2.style.width="120px"; const lab2=document.createElement("label"); lab2.textContent="N° de court"; c2.appendChild(lab2); c2.appendChild(inpCourt);
+  ligne1.appendChild(c1); ligne1.appendChild(c2);
+  const ligne2 = document.createElement("div"); ligne2.className="ligne";
+  const c3 = document.createElement("div"); c3.style.flex="1"; const lab3=document.createElement("label"); lab3.textContent="Date"; c3.appendChild(lab3); c3.appendChild(inpDate);
+  const c4 = document.createElement("div"); c4.style.flex="1"; const lab4=document.createElement("label"); lab4.textContent="Heure"; c4.appendChild(lab4); c4.appendChild(inpHeure);
+  ligne2.appendChild(c3); ligne2.appendChild(c4);
+  div.appendChild(ligne1); div.appendChild(ligne2);
+  function maj(){
+    m.resa = {lieu:selLieu.value, court:inpCourt.value, date:inpDate.value, heure:inpHeure.value};
+    if(m.resa.date && !m.date) m.date = m.resa.date;
+    if(m.resa.heure && !m.heure) m.heure = m.resa.heure;
     sauver(); afficherMatchs();
-    toast("Court synchronisé ✔ (date et heure du match mises à jour)");
-  });
-  row.querySelector('[data-a="del"]').addEventListener("click", ()=>{
-    m.resa = {lieu:"",court:"",date:"",heure:""};
-    sauver(); afficherMatchs(); toast("Réservation dissociée.");
-  });
+  }
+  selLieu.addEventListener("change", maj);
+  inpCourt.addEventListener("change", maj);
+  inpDate.addEventListener("change", maj);
+  inpHeure.addEventListener("change", maj);
+  td.appendChild(div); form.appendChild(td);
+  tr.after(form);
 }
 
+/* ---------- Logique des scores ---------- */
 function setVainqueur(s){ // retourne 0, 1 ou null selon les jeux du set (4 jeux gagnants)
   const a = parseInt(s[0],10), b = parseInt(s[1],10);
   if(isNaN(a)||isNaN(b)) return null;
@@ -476,132 +420,114 @@ function validerScore(m){
   return {ok:false, msg:"Score incomplet ou invalide (4 jeux gagnants par set ; à 3-3, le set se joue au tie-break)."};
 }
 
+/* ---------- Affichage des matchs ---------- */
 function afficherMatchs(){
   const cont = document.getElementById("listeMatchs");
   if(!etat.matchs.length){
-    cont.innerHTML = '<p class="vide">Aucun calendrier. Renseignez les 5 joueurs puis générez le calendrier (onglet « Joueurs »).</p>';
+    cont.innerHTML = '<p style="margin-top:10px;color:#6b5a86">Aucun calendrier. Renseignez les 5 joueurs puis générez le calendrier (onglet « Joueurs »).</p>';
     return;
   }
   cont.innerHTML = "";
-  const noms = etat.joueurs.map(n=>n.trim());
-  const complet = !noms.includes("") && new Set(noms).size===5;
-
-  for(let j=1; j<=5; j++){
-    const titre = document.createElement("h3");
-    titre.textContent = "Journée " + j;
+  const parJournee = {};
+  etat.matchs.forEach(m=>{ (parJournee[m.journee] = parJournee[m.journee]||[]).push(m); });
+  Object.keys(parJournee).sort((a,b)=>a-b).forEach(j=>{
+    const titre = document.createElement("div"); titre.className = "journee-titre";
+    titre.textContent = "Journée " + j + " — " + parJournee[j].length + " matchs";
     cont.appendChild(titre);
     const table = document.createElement("table");
-    table.innerHTML = "<thead><tr><th>Match</th><th>Date & heure</th><th>Court</th><th>Score (2 sets + super TB)</th><th>WO</th><th>Statut</th></tr></thead>";
-    const tb = document.createElement("tbody");
-    etat.matchs.filter(m=>m.journee===j).forEach(m=>{
+    table.innerHTML = '<thead><tr><th>Match</th><th>Date / Heure</th><th>Court</th><th>Set 1</th><th>Set 2</th><th>Super TB</th><th>WO</th><th>Statut</th></tr></thead>';
+    const tbody = document.createElement("tbody");
+    parJournee[j].forEach(m=>{
       const tr = document.createElement("tr");
-      tr.className = "match-ligne";
-
-      const tdM = document.createElement("td");
+      const tdM = document.createElement("td"); tdM.className = "joueur";
       tdM.innerHTML = '<span class="noms-affiches">'+nomJoueur(m.j1)+' <em style="color:#a9a9c0">vs</em> '+nomJoueur(m.j2)+'</span>';
-      tr.appendChild(tdM);
-
-      const tdP = document.createElement("td");
-      const dh = document.createElement("div");
-      dh.className = "date-heure";
-      const d = document.createElement("input"); d.type="date"; d.value=m.date;
-      const h = document.createElement("input"); h.type="time"; h.value=m.heure;
-      d.addEventListener("change", ()=>{ m.date=d.value; sauver(); });
-      h.addEventListener("change", ()=>{ m.heure=h.value; sauver(); });
-      dh.appendChild(d); dh.appendChild(h); tdP.appendChild(dh);
-      tr.appendChild(tdP);
-
+      const tdD = document.createElement("td");
+      const inpDate = document.createElement("input"); inpDate.type="date"; inpDate.className="date-input"; inpDate.value=m.date;
+      const inpHeure = document.createElement("input"); inpHeure.type="time"; inpHeure.className="date-input"; inpHeure.value=m.heure;
+      inpDate.addEventListener("change", ()=>{ m.date = inpDate.value; if(m.resa) m.resa.date = inpDate.value; sauver(); });
+      inpHeure.addEventListener("change", ()=>{ m.heure = inpHeure.value; if(m.resa) m.resa.heure = inpHeure.value; sauver(); });
+      tdD.appendChild(inpDate); tdD.appendChild(document.createElement("br")); tdD.appendChild(inpHeure);
       const tdR = document.createElement("td");
-      const r = m.resa;
-      if(r && (r.lieu || r.court)){
-        const b = document.createElement("span"); b.className = "resa-badge";
-        b.innerHTML = "🏟️ "+escapeHtml(r.lieu||"")+(r.court ? " · Court "+escapeHtml(r.court) : "")
-          + "<small>"+(r.date||m.date||"")+(r.heure||m.heure?" à "+(r.heure||m.heure):"")+"</small>";
-        const edit = document.createElement("button"); edit.className="btn-mini"; edit.style.marginLeft="6px"; edit.textContent="✎";
-        edit.addEventListener("click", ()=> basculerFormResa(tr, m));
-        tdR.appendChild(b); tdR.appendChild(edit);
-      }else{
-        const btn = document.createElement("button"); btn.className="btn-mini"; btn.textContent="🔗 Réserver le court";
-        btn.addEventListener("click", ()=> basculerFormResa(tr, m));
-        tdR.appendChild(btn);
-      }
-      tr.appendChild(tdR);
-
-      const tdS = document.createElement("td");
-      const sc = document.createElement("div"); sc.className="sets";
-      const champsScore = [];
+      const r = m.resa||{};
+      tdR.innerHTML = r.lieu
+        ? '<div class="resa-info"><strong>'+escapeHtml(r.lieu)+'</strong>'+(r.court?' · court '+escapeHtml(r.court):'')+(r.date?'<br>'+escapeHtml(r.date)+(r.heure?' à '+escapeHtml(r.heure):''):'')+'</div>'
+        : '<span class="resa-info" style="color:#a9a9c0">Non réservé</span>';
+      const btnR = document.createElement("button"); btnR.className="lien-resa"; btnR.textContent = r.lieu ? "Modifier" : "Réserver le court";
+      btnR.addEventListener("click", ()=>basculerFormResa(tr, m));
+      tdR.appendChild(document.createElement("br")); tdR.appendChild(btnR);
+      const tds = [];
       for(let s=0;s<3;s++){
-        const si = document.createElement("div"); si.className="set-input";
-        si.innerHTML = (s<2 ? "Set "+(s+1) : "Super TB");
-        const i1 = document.createElement("input"); i1.type="number"; i1.min=0; i1.max=(s<2?4:60); i1.value=m.sets[s][0];
-        const i2 = document.createElement("input"); i2.type="number"; i2.min=0; i2.max=(s<2?4:60); i2.value=m.sets[s][1];
-        i1.addEventListener("input", ()=>{ m.sets[s][0]=i1.value; enregistrerScore(m); });
-        i2.addEventListener("input", ()=>{ m.sets[s][1]=i2.value; enregistrerScore(m); });
-        si.appendChild(i1); si.appendChild(i2); sc.appendChild(si);
-        champsScore.push(i1, i2);
+        const td = document.createElement("td");
+        const i1 = document.createElement("input"); i1.type="number"; i1.min="0"; i1.max="20"; i1.className="score-input"; i1.value=m.sets[s][0];
+        const i2 = document.createElement("input"); i2.type="number"; i2.min="0"; i2.max="20"; i2.className="score-input"; i2.value=m.sets[s][1];
+        i1.addEventListener("change", ()=>{ m.sets[s][0]=i1.value; enregistrerScore(m); });
+        i2.addEventListener("change", ()=>{ m.sets[s][1]=i2.value; enregistrerScore(m); });
+        td.appendChild(i1);
+        td.appendChild(Object.assign(document.createElement("span"),{textContent:"–", className:"separateur-sets"}));
+        td.appendChild(i2);
+        tds.push(td);
       }
-      tdS.appendChild(sc); tr.appendChild(tdS);
-
-      const tdW = document.createElement("td");
-      const wlab = document.createElement("label"); wlab.style.cssText="font-size:.82rem;display:flex;flex-direction:column;gap:4px;color:#6b5a86";
-      const wchk = document.createElement("input"); wchk.type="checkbox"; wchk.checked = m.wo===true;
-      const wsel = document.createElement("select"); wsel.style.cssText="padding:4px 6px;border:1.5px solid #ddd7e8;border-radius:999px;font-size:.82rem";
-      wsel.innerHTML = '<option value="">Vainqueur…</option>';
-      [nomJoueur(m.j1), nomJoueur(m.j2)].forEach((nm, slot)=>{ const o=document.createElement("option"); o.value=slot; o.textContent=nm; wsel.appendChild(o); });
-      wsel.value = (m.woVainqueur===0||m.woVainqueur===1) ? m.woVainqueur : "";
-      const majWo = ()=>{
-        m.wo = wchk.checked;
-        m.woVainqueur = wchk.checked ? parseInt(wsel.value,10) : null;
-        if(isNaN(m.woVainqueur)) m.woVainqueur = null;
-        wsel.style.display = wchk.checked ? "block" : "none";
-        champsScore.forEach(c=>{ c.disabled = wchk.checked; });
-        enregistrerScore(m);
-      };
-      wchk.addEventListener("change", majWo);
-      wsel.addEventListener("change", majWo);
-      wsel.style.display = wchk.checked ? "block" : "none";
-      champsScore.forEach(c=>{ c.disabled = wchk.checked; });
-      wlab.appendChild(wchk);
-      wlab.appendChild(document.createTextNode(" Forfait"));
-      wlab.appendChild(wsel);
-      tdW.appendChild(wlab); tr.appendChild(tdW);
-
-      const tdSt = document.createElement("td");
-      majStatut(tdSt, m);
-      tr.appendChild(tdSt);
-      tb.appendChild(tr);
-      m._tdStatut = tdSt;
-      m._tr = tr;
+      const tdWo = document.createElement("td");
+      const lab = document.createElement("label"); lab.className="wo-label";
+      const chk = document.createElement("input"); chk.type="checkbox"; chk.checked=m.wo;
+      chk.addEventListener("change", ()=>{
+        m.wo = chk.checked;
+        if(m.wo){ m.sets = [["","",""],["","",""],["","",""]]; }
+        sauver(); afficherMatchs();
+      });
+      lab.appendChild(chk); lab.appendChild(document.createTextNode(" WO"));
+      tdWo.appendChild(lab);
+      if(m.wo){
+        const wsel = document.createElement("select"); wsel.style.cssText="padding:4px 6px;border:1.5px solid #ddd7e8;border-radius:999px;font-size:.82rem";
+        [["","—"],[0,nomJoueur(m.j1)],[1,nomJoueur(m.j2)]].forEach(([v,txt])=>{
+          const o = document.createElement("option"); o.value=v; o.textContent=txt;
+          if(m.woVainqueur===v) o.selected=true; wsel.appendChild(o);
+        });
+        wsel.addEventListener("change", ()=>{ m.woVainqueur = wsel.value===""?null:parseInt(wsel.value,10); sauver(); afficherMatchs(); });
+        const wlab = document.createElement("label"); wlab.style.cssText="font-size:.82rem;display:flex;flex-direction:column;gap:4px;color:#6b5a86";
+        wlab.textContent="Vainqueur"; wlab.appendChild(wsel);
+        tdWo.appendChild(wlab);
+      }
+      const tdS = document.createElement("td");
+      majStatut(tdS, m);
+      tr.appendChild(tdM); tr.appendChild(tdD); tr.appendChild(tdR);
+      tds.forEach(td=>tr.appendChild(td));
+      tr.appendChild(tdWo); tr.appendChild(tdS);
+      tbody.appendChild(tr);
     });
-    table.appendChild(tb);
+    table.appendChild(tbody);
     cont.appendChild(table);
-  }
-  if(!complet){
-    const p = document.createElement("p");
-    p.className="vide"; p.textContent="⚠️ Les noms des 5 joueurs doivent être renseignés pour valider les scores.";
-    cont.appendChild(p);
-  }
+  });
 }
 
 function majStatut(td, m){
-  const v = validerScore(m);
-  if(v.ok){
-    const g = vainqueurMatch(m);
-    m.joue = true;
-    td.innerHTML = '<span class="badge-joue">Joué — '+nomJoueur(g!==null ? (g===0?m.j1:m.j2) : "?").split(" ")[0]+' gagne</span>';
-  }else{
-    m.joue = false;
-    td.innerHTML = '<span class="badge-attente">À jouer</span>';
+  if(m.wo){
+    td.innerHTML = '<span class="statut wo">WO</span>';
+  } else if(m.joue && vainqueurMatch(m)!==null){
+    const v = vainqueurMatch(m);
+    td.innerHTML = '<span class="statut joue">✔ '+escapeHtml(nomJoueur(v===0?m.j1:m.j2))+' gagne</span>';
+  } else {
+    td.innerHTML = '<span class="statut prevu">À jouer</span>';
   }
 }
 
 function enregistrerScore(m){
-  const v = validerScore(m);
-  if(v.ok){ majStatut(m._tdStatut, m); sauver(); afficherClassement(); toast("Score enregistré ✔"); }
-  else{
-    majStatut(m._tdStatut, m);
-    sauver(); afficherClassement();
+  if(m.wo){
+    if(m.woVainqueur===null){ toast("Indiquez le vainqueur du forfait."); sauver(); afficherMatchs(); return; }
+    m.joue = true; sauver(); afficherMatchs(); afficherClassement();
+    toast("WO enregistré : "+nomJoueur(m.woVainqueur===0?m.j1:m.j2)+" gagne 2 pts.");
+    return;
   }
+  const v = validerScore(m);
+  if(!v.ok){
+    toast(v.msg);
+    sauver(); afficherMatchs();
+    return;
+  }
+  m.joue = true;
+  const g = vainqueurMatch(m);
+  sauver(); afficherMatchs(); afficherClassement();
+  toast("Score enregistré : victoire de "+nomJoueur(g===0?m.j1:m.j2)+" (+2 pts).");
 }
 
 /* ---------- Classement ---------- */
@@ -649,15 +575,17 @@ function statsJoueurs(){
 function afficherClassement(){
   const cont = document.getElementById("tableauClassement");
   if(!etat.matchs.length){
-    cont.innerHTML = '<p class="vide">Générez d\'abord le calendrier (onglet « Joueurs »).</p>';
+    cont.innerHTML = '<p style="color:#6b5a86">Générez d\'abord le calendrier (onglet « Joueurs »).</p>';
     return;
   }
-  const st = statsJoueurs();
   const joues = etat.matchs.filter(m=>m.joue).length;
+  const st = statsJoueurs();
   let html = '<p style="margin-bottom:12px;color:#6b5a86;font-size:.9rem">'+joues+' match'+(joues>1?"s":"")+' joué'+(joues>1?"s":"")+' sur 10 — classement mis à jour automatiquement.</p>';
-  html += '<table><thead><tr><th>#</th><th>Joueur</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th>Sets +/−</th><th>Jeux +/−</th></tr></thead><tbody>';
+  html += '<table><thead><tr><th>#</th><th>Joueur</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th>Sets</th><th>Jeux</th></tr></thead><tbody>';
   st.forEach((s,idx)=>{
-    html += '<tr class="'+(idx===0?'premier':'')+'"><td>'+(idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':idx+1)+'</td>'
+    html += '<tr'+(idx===0?' style="background:var(--or-clair)"':'')+'>'
+      +'<td><strong>'+(idx+1)+'</strong>'+(idx===0?' 🏆':'')+'</td>'
+      +'<td class="joueur">'+escapeHtml(nomJoueur(s.i))+'</td>'
       +'<td class="joueur">'+nomJoueur(s.i)+'</td><td><strong>'+s.pts+'</strong></td><td>'+s.j+'</td><td>'+s.g+'</td><td>'+s.p+'</td>'
       +'<td>'+(s.diffS>0?'+':'')+s.diffS+' ('+s.sP+'-'+s.sC+')</td><td>'+(s.diffJ>0?'+':'')+s.diffJ+' ('+s.jP+'-'+s.jC+')</td></tr>';
   });
@@ -665,47 +593,66 @@ function afficherClassement(){
   cont.innerHTML = html;
 }
 
-/* ---------- Carte de partage ---------- */
+/* ---------- Carte « données centralisées » ---------- */
 function afficherCartePartage(){
   const c = document.getElementById("cartePartage");
   if(!c) return;
-  if(!idBin){
-    c.innerHTML = `<h2>🔗 Partage entre participants</h2>
-      <p>Pour l'instant, les données restent dans ce navigateur uniquement. Activez la synchronisation en ligne (gratuit, sans compte) pour que les 5 participants ouvrent le <strong>même lien</strong> et saisissent les scores depuis leur propre appareil : tout le monde voit les changements en ~5 secondes.</p>
-      <div class="actions"><button class="bouton or" id="btnActiverSync">Activer la synchronisation en ligne</button></div>`;
-    document.getElementById("btnActiverSync").addEventListener("click", async ()=>{
-      try{
-        await creerBin(); sauver(); afficherCartePartage();
-        toast("Synchronisation activée — copiez le lien et partagez-le aux 5 participants !");
-      }catch(e){ toast("Impossible d'activer la synchronisation. Vérifiez votre connexion et réessayez."); }
-    });
-    return;
-  }
-  const url = urlPartage();
-  c.innerHTML = `<h2>🔗 Partage entre participants</h2>
-    <p>Tous les participants qui ouvrent ce lien travaillent sur les <strong>mêmes données</strong> : scores, horaires, courts. Les changements de chacun apparaissent chez tous en ~5 secondes.</p>
-    <div class="ligne-partage">
-      <input type="text" readonly id="lienPartage" value="${escapeHtml(url)}">
-      <button class="bouton or" id="btnCopierLien">Copier le lien</button>
-    </div>
-    <p style="margin-top:10px;font-size:.85rem;color:#8a6d00">⚠️ Ce lien donne un accès complet en modification : partagez-le uniquement aux 5 participants du tournoi.</p>`;
-  document.getElementById("btnCopierLien").addEventListener("click", ()=>{
-    navigator.clipboard.writeText(url).then(()=>toast("Lien copié ✔ Envoyez-le aux participants."))
-      .catch(()=>{ const i=document.getElementById("lienPartage"); i.select(); document.execCommand("copy"); toast("Lien copié ✔"); });
-  });
+  c.innerHTML = `<h2>☁️ Données centralisées en temps réel</h2>
+    <p>Les données du tournoi sont <strong>centralisées en ligne</strong> : chaque participant ouvre simplement l'adresse du site et voit <strong>exactement les mêmes données</strong> (joueurs, scores, horaires, courts Cité U / Charlety). Toute modification est envoyée automatiquement et apparaît chez les autres en ~5 secondes. Aucune activation ni lien spécial : tout se fait tout seul.</p>
+    <p style="margin-top:10px;font-size:.85rem;color:#8a6d00">⚠️ Le site est modifiable par toute personne qui connaît son adresse : partagez l'adresse uniquement aux 5 participants du tournoi.</p>`;
 }
+
+/* ---------- Règles ---------- */
+function afficherRegles(){
+  const regles = [
+    ["Formule","Poule unique de 5 joueurs. Chaque joueur affronte chacun des autres une seule fois, soit <strong>10 matchs</strong> au total (championnat aller simple)."],
+    ["Format des matchs","Chaque match se joue en <strong>2 sets</strong> + <strong>super tie-break</strong> en cas d'égalité à 1 set partout."],
+    ["Les sets","Chaque set se joue au meilleur des 6 jeux : le premier à <strong>4 jeux gagnants</strong> remporte le set (4-0, 4-1, 4-2 ou 4-3). En cas d'égalité à <strong>3 jeux partout</strong>, un tie-break à 7 points (écart de 2) départage les joueurs : le set se termine alors 4-3."],
+    ["Super tie-break","Si les deux joueurs gagnent chacun un set (1-1), un super tie-break à <strong>10 points</strong> (écart de 2) est joué et désigne le vainqueur du match. Il compte pour un set gagnant dans le classement."],
+    ["Saisie des scores","Le score se saisit en jeux par set (ex. 4-2, 3-4) et en points pour le super tie-break (ex. 10-8). Un match est validé dès qu'un joueur remporte 2 sets, ou 1 set + le super tie-break."],
+    ["Attribution des points","Victoire = <strong>2 points</strong>, défaite = <strong>1 point</strong>. En cas de forfait (WO) : le vainqueur reçoit <strong>2 points</strong>, le perdant <strong>0 point</strong>."],
+    ["Départ des matchs","L'horaire de chaque match est fixé à l'avance par les participants via l'onglet « Matchs » (date et heure). Tout retard de plus de 15 minutes sans nouvelle est considéré comme forfait (WO)."],
+    ["Neuvième joueur","Chaque joueur dispose d'un « bye » (tour de repos) : à chaque journée, un participant ne joue pas."],
+    ["Départage en cas d'égalité","Le classement est établi dans l'ordre : 1) points, 2) différence de sets, 3) différence de jeux, 4) victoires, 5) tirage au sort."],
+    ["Balle neuve & fair-play","Les appels litigieux se règlent en faveur de l'adversaire. Le vainqueur du tournoi (1er du classement final) remporte le titre de <strong>Master Last Gen</strong> 🏆."]
+  ];
+  const cont = document.getElementById("listeRegles");
+  cont.innerHTML = regles.map((r,i)=>'<p style="margin-bottom:12px"><strong>'+(i+1)+'. '+r[0]+'.</strong> '+r[1]+'</p>').join("");
+}
+
+/* ---------- Génération / réinitialisation ---------- */
+document.getElementById("btnGenerer").addEventListener("click", ()=>{
+  if(!etat.joueurs.every(n=>n && n.trim())){
+    if(!confirm("Certains noms de joueurs sont vides. Générer quand même ?")) return;
+  }
+  etat.matchs = [];
+  const journees = calendrierPoule();
+  let id = 0;
+  journees.forEach((ms, j)=>{
+    ms.forEach(m=>{
+      etat.matchs.push({ id: id++, journee: j+1, j1: m.j1, j2: m.j2, date:"", heure:"", sets:[["","",""],["","",""],["","",""]], wo:false, woVainqueur:null, resa:{lieu:"",court:"",date:"",heure:""}, joue:false });
+    });
+  });
+  sauver(); afficherMatchs(); afficherClassement();
+  toast("Calendrier généré : 10 matchs en 5 journées — visible par tous les participants en temps réel.");
+  document.querySelector('nav button[data-onglet="matchs"]').click();
+});
+
+document.getElementById("btnReinit").addEventListener("click", ()=>{
+  if(!confirm("Tout effacer (joueurs, calendrier, scores) ?")) return;
+  etat = etatParDefaut(); sauver();
+  afficherJoueurs(); afficherMatchs(); afficherClassement();
+  toast("Tournoi réinitialisé.");
+});
 
 /* ---------- Démarrage ---------- */
 afficherJoueurs();
 afficherMatchs();
 afficherClassement();
 afficherCartePartage();
-majStatutSynchro();
-if(idBin){
-  majStatutSynchro("envoi");
-  chargerDistant().then(()=>{ toast("Données du tournoi chargées depuis le lien partagé."); })
-    .catch(()=>{ majStatutSynchro("erreur"); toast("Impossible de charger les données partagées. Vérifiez le lien."); });
-}
+afficherRegles();
+majStatutSynchro("attente");
+demarrerSynchro();
 </script>
 </body>
 </html>
